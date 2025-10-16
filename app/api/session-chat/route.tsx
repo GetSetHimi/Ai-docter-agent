@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { v4 as uuidv4 } from 'uuid';
 import { PrismaClient } from "@/lib/generated/prisma";
-import { currentUser } from "@clerk/nextjs/server";
 
 declare global {
   var prisma: PrismaClient | undefined;
@@ -19,7 +18,7 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 export async function POST(request: NextRequest) {
-  const user = await currentUser();
+  const userEmail = "guest@example.com";
   const { notes, selectedDoctor } = await request.json();
 
   try {
@@ -27,7 +26,7 @@ export async function POST(request: NextRequest) {
     const result = await prisma.session.create({
       data: {
         sessionId,
-        createdBy: user?.emailAddresses[0]?.emailAddress || 'unknown',
+        createdBy: userEmail,
         notes: notes || "",
         createdOn: new Date().toString(),
         selectedDocter: selectedDoctor || null,
@@ -36,8 +35,8 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(result)
   } catch (e) {
-    console.error("Error creating session:", e);
-    return NextResponse.json({ error: "Failed to create session" }, { status: 500 })
+   console.error("Error creating session:", e);
+   return NextResponse.json({ error: "Failed to create session" }, { status: 500 })
   }
 }
 
@@ -50,8 +49,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: "Session ID is required" }, { status: 400 });
     }
 
-    const user = await currentUser()
-    const userEmail = user?.emailAddresses[0]?.emailAddress || 'unknown';
+    const userEmail = "guest@example.com";
 
     const result = await prisma.session.findFirst({
       where: {
@@ -67,7 +65,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json(result)
   } catch (error) {
-    console.error("Error fetching session:", error);
-    return NextResponse.json({ error: "Failed to fetch session" }, { status: 500 });
+   console.error("Error fetching session:", error);
+   return NextResponse.json({ error: "Failed to fetch session" }, { status: 500 });
   }
 }

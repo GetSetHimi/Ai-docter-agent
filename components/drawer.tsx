@@ -10,10 +10,8 @@ import {
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { IoMenuSharp } from "react-icons/io5";
-import { useUser } from "@clerk/nextjs";
 
 export default function Drawer() {
-  const { user } = useUser();
   return (
     <DrawerComponent>
       <DrawerTrigger>
@@ -22,20 +20,20 @@ export default function Drawer() {
       <DrawerContent>
         <DrawerHeader className="px-6">
           <Link
-            href={user ? "/dashboard" : "/signin"}
+            href="/dashboard"
             className={buttonVariants({ variant: "outline" })}
           >
-            {user ? "Dashboard" : "Login"}
+            {"Dashboard"}
           </Link>
           <Link
-            href="/signup"
+            href="/dashboard"
             className={cn(
               buttonVariants({ variant: "default" }),
               "w-full sm:w-auto text-background flex gap-2"
             )}
           >
             <Icons.logo className="h-6 w-6" />
-            {user ? "Dashboard" : "Get Started for Free"}
+            {"Get Started for Free"}
           </Link>
         </DrawerHeader>
       </DrawerContent>

@@ -6,11 +6,9 @@ import { siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useUser, UserButton } from "@clerk/nextjs";
 
 export default function Header() {
   const [addBorder, setAddBorder] = useState(false);
-  const { user } = useUser();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -49,40 +47,32 @@ export default function Header() {
 
             <div className="gap-2 flex">
               <Link
-                href={user ? "/dashboard" : "/sign-in"}
+                href="/dashboard"
                 className={buttonVariants({ variant: "outline" })}
               >
-                {user ? "Dashboard" : "Login"}
+                {"Dashboard"}
               </Link>
-              {user && (
-                <UserButton />
-              )}
-              {!user && (
-                <Link
-                  href="/sign-up"
-                  className={cn(
-                    buttonVariants({ variant: "default" }),
-                    "w-full sm:w-auto text-background flex gap-2"
-                  )}
-                >
-                  <Icons.logo className="h-6 w-6" />
-                  Start a Consultation
-                </Link>
-              )
-              }
-
+              <Link
+                href="/dashboard"
+                className={cn(
+                  buttonVariants({ variant: "default" }),
+                  "w-full sm:w-auto text-background flex gap-2"
+                )}
+              >
+                <Icons.logo className="h-6 w-6" />
+                Start a Consultation
+              </Link>
             </div>
           </div>
         </div>
         <div className="mt-2 cursor-pointer block lg:hidden">
           <div className="flex items-center gap-4">
             <Link
-              href={user ? "/dashboard" : "/sign-in"}
+              href="/dashboard"
               className={buttonVariants({ variant: "outline" })}
             >
-              {user ? "Dashboard" : "Login"}
+              {"Dashboard"}
             </Link>
-            <UserButton />
           </div>
         </div>
       </div>

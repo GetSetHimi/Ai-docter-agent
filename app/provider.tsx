@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useState } from 'react'
 import axios from 'axios';
-import { useUser } from '@clerk/nextjs';
+
 import { UserDetailContext } from '@/context/UserDetail';
 
 export type UseDetail = {
@@ -13,20 +13,20 @@ export type UseDetail = {
 function Provider({ children }: { children: React.ReactNode }) {
   const [userDetail, setUserDetail] = useState<UseDetail | undefined>(undefined);
 
-  const {user} = useUser();
   useEffect(() => {
-    if (user) {
-      createNewUser();
-    }
-  }, [user]);
+    initializeUser();
+  }, []);
 
-  const createNewUser = async () => {
+  const initializeUser = async () => {
     try {
-      const response = await axios.post("/api/users"); 
-      console.log(response.data);
-      setUserDetail(response.data);
+      const dummyUser = {
+        name: 'Guest User',
+        email: 'guest@example.com',
+        credit: 100
+      };
+      setUserDetail(dummyUser);
     } catch (error) {
-      console.error("Error creating user:", error);
+      console.error("Error initializing user:", error);
     }
   }
 

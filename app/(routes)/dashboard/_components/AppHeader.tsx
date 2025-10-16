@@ -6,7 +6,6 @@ import { siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import Drawer from './drawer';
-import { UserButton } from '@clerk/nextjs';
 
 const menuItems = [
   {
@@ -59,7 +58,6 @@ function AppHeader() {
               ))}
             </nav>
             <div className="gap-2 flex items-center justify-center">
-              <UserButton />
             </div>
           </div>
         </div>

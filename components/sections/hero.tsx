@@ -7,7 +7,6 @@ import HeroVideoDialog from "@/components/magicui/hero-video";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { useUser } from "@clerk/nextjs";
 
 
 function HeroPill() {
@@ -87,8 +86,6 @@ function HeroTitles() {
 }
 
 function HeroCTA() {
-  const { user } = useUser();
-
   return (
     <>
       <motion.div
@@ -98,14 +95,14 @@ function HeroCTA() {
         transition={{ delay: 0.8, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       >
         <Link
-          href={user ? "/dashboard" : "/signin"}
+          href="/dashboard"
           className={cn(
             buttonVariants({ variant: "default" }),
             "w-full sm:w-auto text-background flex gap-2"
           )}
         >
           <Icons.logo className="h-6 w-6" />
-          {user ? "Dashboard" : "Start a consultation"}
+          {"Dashboard"}
         </Link>
       </motion.div>
       <motion.p
@@ -131,7 +128,6 @@ function HeroImage() {
       <HeroVideoDialog
         animationStyle="from-center"
         videoSrc="https://imagekit.io/player/embed/rmyd10ywi/Recording%202025-06-29%20204016.mp4?updatedAt=1751212929355&thumbnail=https%3A%2F%2Fik.imagekit.io%2Frmyd10ywi%2FRecording%25202025-06-29%2520204016.mp4%2Fik-thumbnail.jpg%3FupdatedAt%3D1751212929355&updatedAt=1751212929355"
-        // allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
         thumbnailSrc="/dashboard.png"
         thumbnailAlt="Hero Video"
         className="border rounded-lg shadow-lg max-w-screen-lg mt-16"
